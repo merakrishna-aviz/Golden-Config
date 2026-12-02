@@ -1,0 +1,18 @@
+# SONiC fmcli drift rules (data, not code).
+# normalise: device-specific values replaced by placeholders on BOTH golden and running config before diffing.
+# Each entry: regex (Python, multiline) -> replacement. Order matters.
+platform: cisco_ios          # hier_config driver that parses fmcli (generic driver fails on '!' lines)
+normalise:
+  - {name: hostname,        match: '^hostname \S+',                       replace: 'hostname <HOSTNAME>'}
+  - {name: router_id,       match: '^router-id \S+',                      replace: 'router-id <ROUTER_ID>'}
+  - {name: bgp_asn,         match: '^router bgp \d+',                     replace: 'router bgp <ASN>'}
+  - {name: bgp_router_id,   match: '^( +bgp router-id) \S+',              replace: '\1 <ROUTER_ID>'}
+  - {name: remote_as,       match: 'remote-as \d+',                       replace: 'remote-as <ASN>'}
+  - {name: intf_ip,         match: '^( +ip address) \S+',                 replace: '\1 <IP>'}
+  - {name: loopback_ip,     match: '^( +loopback-ip) \S+',                replace: '\1 <LOOPBACK>'}
+  - {name: route_src,       match: '^( +set src) \S+',                    replace: '\1 <LOOPBACK>'}
+ordinal:                     # values numbered by first appearance (<PEER1>, <PEER2>…): keeps the count, avoids duplicate lines
+  - {name: neighbor_ip, match: '(?<=neighbor )(?:\d+\.\d+\.\d+\.\d+|[0-9a-fA-F:]*:[0-9a-fA-F:]*)', token: PEER}
+  - {name: bgp_network, match: '(?<=network )\S+', token: NET}
+ignore:                      # whole lines never compared (volatile or ONES-internal)
+  - '^!'

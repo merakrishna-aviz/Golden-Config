@@ -1,0 +1,11 @@
+# Drift settings for this golden repo: Cisco Nexus Dashboard 10.20.11.3 (NCP-4078).
+defaults:
+  platform: nxos
+# Devices come from the controller's own inventory; roles are assigned by rule (first match wins).
+discover: [controller_inventory]
+roles:
+  - {role: leaf,  layer: access}
+  - {role: spine, layer: aggregation}
+# The controller this repo describes (checked against the connector host).
+fabric:
+  controller: 10.20.11.3

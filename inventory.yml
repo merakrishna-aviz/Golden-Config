@@ -1,4 +1,2 @@
-# Device -> role. The role selects golden/<role>.cfg.
-devices:
-  - {ip: 10.4.6.12, hostname: Leaf-2,  role: leaf}
-  - {ip: 10.4.6.13, hostname: Spine-1, role: spine}
+# Devices come from the Nexus Dashboard inventory (drift.yml discover); list a device here only to override it.
+devices: []
